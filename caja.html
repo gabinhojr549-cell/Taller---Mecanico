@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caja y Facturación | Gestión Taller</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="d-flex">
+    <div class="bg-dark text-white p-3" style="width: 240px; min-height: 100vh;">
+        <h4 class="mb-4">Taller Mecánico</h4>
+        <nav class="nav flex-column">
+            <a class="nav-link text-white-50" href="dashboard_admin.html">Dashboard</a>
+            <a class="nav-link text-white-50" href="recepcion.html">Nueva Recepción</a>
+            <a class="nav-link text-white fw-bold border-start border-3" href="caja.html">Caja / Cobros</a>
+            <a class="nav-link text-white-50" href="historial_recibos.html">Historial Recibos</a>
+            <hr>
+            <a class="nav-link text-danger" href="index.html">Cerrar Sesión</a>
+        </nav>
+    </div>
+
+    <div class="flex-grow-1 p-4">
+        <header class="mb-4 border-bottom pb-3">
+            <h1 class="h4">Gestión de Cobro</h1>
+            <p class="text-muted small">Órdenes finalizadas pendientes de pago.</p>
+        </header>
+
+        <div class="row">
+            <div class="col-md-7">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white fw-bold py-3">Resumen de Servicios: <span class="plate-code">4521-TFR</span></div>
+                    <div class="card-body">
+                        <table class="table table-sm">
+                            <thead class="text-muted">
+                                <tr>
+                                    <th>Descripción del Servicio</th>
+                                    <th class="text-end">Monto</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mantenimiento de Frenos</td>
+                                    <td class="text-end">Bs. 150.00</td>
+                                </tr>
+                                <tr>
+                                    <td>Cambio de Pastillas (Repuesto)</td>
+                                    <td class="text-end">Bs. 280.00</td>
+                                </tr>
+                                <tr class="fw-bold border-top">
+                                    <td class="pt-3">TOTAL A PAGAR</td>
+                                    <td class="text-end pt-3 h5" style="color: var(--status-done);">Bs. 430.00</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="mt-4 p-3 bg-light rounded">
+                            <p class="small mb-1"><strong>Mecánico Responsable:</strong> Mecánico 1</p>
+                            <p class="small mb-0"><strong>Diagnóstico Inicial:</strong> Revisión de ruidos metálicos en rueda derecha.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5">
+                <div class="card border-0 shadow-sm" style="border-top: 4px solid var(--status-done) !important;">
+                    <div class="card-body">
+                        <h5 class="mb-4">Finalizar Transacción</h5>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Método de Pago</label>
+                            <div class="d-grid gap-2">
+                                <input type="radio" class="btn-check" name="btnpago" id="pago1" autocomplete="off" checked>
+                                <label class="btn btn-outline-secondary text-start p-3" for="pago1">
+                                    💵 Efectivo
+                                </label>
+
+                                <input type="radio" class="btn-check" name="btnpago" id="pago2" autocomplete="off">
+                                <label class="btn btn-outline-secondary text-start p-3" for="pago2">
+                                    📱 Pago por QR
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info small">
+                            Al confirmar, se generará un recibo de control interno y se marcará el vehículo como "Entregado".
+                        </div>
+
+                        <button class="btn-workshop btn-success-ws w-100 justify-content-center py-3 h6" onclick="alert('Recibo Generado Exitosamente')">
+                            Confirmar Pago y Emitir Recibo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

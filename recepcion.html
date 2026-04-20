@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recepción de Vehículo | Gestión Taller</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+</head>
+<body>
+
+<div class="d-flex">
+    <div class="bg-dark text-white p-3" style="width: 240px; min-height: 100vh;">
+        <h4 class="mb-4">Taller Mecánico</h4>
+        <nav class="nav flex-column">
+            <a class="nav-link text-white-50" href="dashboard_admin.html">Dashboard</a>
+            <a class="nav-link text-white fw-bold border-start border-3" href="recepcion.html">Nueva Recepción</a>
+            <a class="nav-link text-white-50" href="gestion_usuarios.html">Mecánicos</a>
+            <a class="nav-link text-white-50" href="caja.html">Caja</a>
+            <a class="nav-link text-white-50" href="historial_recibos.html">Historial Recibos</a>
+            <hr>
+            <a class="nav-link text-danger" href="index.html">Cerrar Sesión</a>
+        </nav>
+    </div>
+
+    <div class="flex-grow-1 p-4">
+        <header class="mb-4 border-bottom pb-2">
+            <h1 class="h4">Hoja de Recepción</h1>
+            <p class="text-muted small">Registro de ingreso de nuevo vehículo al taller.</p>
+        </header>
+
+        <form id="formRecepcion" class="row g-3">
+            <div class="col-12">
+                <h5 class="border-bottom pb-2 mb-3">1. Datos del Cliente</h5>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Nombre Completo</label>
+                <input type="text" id="clienteNombre" class="form-control" placeholder="Ej. Juan Pérez" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Teléfono / WhatsApp</label>
+                <input type="tel" id="clienteTelf" class="form-control" placeholder="Ej. 70000000" required>
+            </div>
+
+            <div class="col-12 mt-4">
+                <h5 class="border-bottom pb-2 mb-3">2. Información del Vehículo</h5>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Placa</label>
+                <input type="text" id="vPlaca" class="form-control plate-code text-center" placeholder="1234ABC" required>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Modelo / Marca</label>
+                <input type="text" id="vModelo" class="form-control" placeholder="Ej. Toyota Corolla 2022" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Kilometraje</label>
+                <input type="number" id="vKm" class="form-control" placeholder="Km actual" required>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Servicio Principal</label>
+                <select id="vServicio" class="form-select" required>
+                    <option selected disabled value="">Elegir...</option>
+                    <option value="Mantenimiento de Frenos">Mantenimiento de Frenos</option>
+                    <option value="Cambio de Aceite">Cambio de Aceite</option>
+                    <option value="Suspensión">Suspensión</option>
+                    <option value="Sistema Eléctrico">Sistema Eléctrico</option>
+                    <option value="Revisión General">Revisión General</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Mecánico Asignado</label>
+                <select id="vMecanico" class="form-select" required>
+                    <option selected disabled value="">Seleccionar técnico...</option>
+                    <option>Carlos Rodríguez (M1)</option>
+                    <option>Marco Antonio Solíz (M2)</option>
+                    <option>Fabián Cocarico (M3)</option>
+                </select>
+            </div>
+
+            <div class="col-12 mt-4">
+                <h5 class="border-bottom pb-2 mb-3">3. Diagnóstico Inicial y Estado de Recepción</h5>
+            </div>
+            <div class="col-12">
+                <label class="form-label text-danger fw-bold">Observaciones del Cliente / Fallas reportadas</label>
+                <textarea id="vDiagnostico" class="form-control" rows="4" placeholder="Describa el estado y fallas..."></textarea>
+            </div>
+
+            <div class="col-12 mt-5 pt-3 border-top text-end">
+                <button type="reset" class="btn-workshop btn-warning-ws me-2 text-dark">Limpiar Formulario</button>
+                <button type="submit" class="btn-workshop btn-primary-ws">Registrar e Iniciar Mantenimiento</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('formRecepcion').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const registro = {
+            cliente: document.getElementById('clienteNombre').value,
+            placa: document.getElementById('vPlaca').value.toUpperCase(),
+            modelo: document.getElementById('vModelo').value,
+            servicio: document.getElementById('vServicio').value,
+            fecha: new Date().toLocaleDateString()
+        };
+
+        // Guardar en la memoria local
+        localStorage.setItem(registro.placa, JSON.stringify(registro));
+
+        // --- VENTANA DE CONFIRMACIÓN ESTÉTICA ---
+        Swal.fire({
+            title: '¡Registro Exitoso!',
+            text: `El vehículo con placa ${registro.placa} ha ingresado correctamente al taller.`,
+            icon: 'success',
+            iconColor: '#059669', // El verde de tu sistema
+            confirmButtonText: 'Ver Dashboard',
+            confirmButtonColor: '#1e293b', // El azul de tu sidebar
+            background: '#ffffff',
+            showClass: {
+                popup: 'animate__animated animate__fadeInDown'
+            },
+            hideClass: {
+                popup: 'animate__animated animate__fadeOutUp'
+            }
+        }).then((result) => {
+            // Solo redirige cuando el usuario hace clic en el botón del mensaje
+            if (result.isConfirmed) {
+                window.location.href = 'dashboard_admin.html'; 
+            }
+        });
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Trabajo | Mecánico</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="d-flex">
+    <div class="bg-dark text-white p-3" style="width: 240px; min-height: 100vh;">
+        <h4 class="mb-4 text-center">Taller <br><small class="text-muted" style="font-size: 0.7rem;">MODO MECÁNICO</small></h4>
+        <nav class="nav flex-column">
+            <a class="nav-link text-white-50" href="mecanico_panel.html">← Volver a Tareas</a>
+            <hr>
+            <a class="nav-link text-danger" href="index.html">Cerrar Sesión</a>
+        </nav>
+    </div>
+
+    <div class="flex-grow-1 p-4">
+        <header class="mb-4 border-bottom pb-3">
+            <h1 class="h4">Orden de Trabajo: <span class="plate-code">4521-TFR</span></h1>
+            <p class="text-muted small">Vehículo: <strong>Suzuki Vitara 2023</strong> | Cliente: <strong>Juan Pérez</strong></p>
+        </header>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-white fw-bold py-3">Diagnóstico Inicial</div>
+                    <div class="card-body">
+                        <p class="small text-secondary mb-0">
+                            "El cliente reporta un ruido metálico en la rueda delantera derecha al frenar. Solicita revisión de pastillas y discos."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white fw-bold py-3">Servicios Realizados</div>
+                    <div class="card-body">
+                        <p class="small text-muted mb-3">Seleccione los servicios aplicados para el cobro automático:</p>
+                        
+                        <div class="list-group list-group-flush mb-4">
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <input class="form-check-input me-2" type="checkbox" value="1">
+                                    Mantenimiento de Frenos
+                                </div>
+                                <span class="text-muted small">Bs. 150.00</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <input class="form-check-input me-2" type="checkbox" value="2">
+                                    Cambio de Pastillas (Repuesto)
+                                </div>
+                                <span class="text-muted small">Bs. 280.00</span>
+                            </label>
+                            <label class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <input class="form-check-input me-2" type="checkbox" value="3">
+                                    Limpieza de Sistema de Suspensión
+                                </div>
+                                <span class="text-muted small">Bs. 100.00</span>
+                            </label>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Notas Técnicas Adicionales</label>
+                            <textarea class="form-control" rows="3" placeholder="Ej: Se detectó desgaste excesivo en disco derecho..."></textarea>
+                        </div>
+
+                        <div class="text-end border-top pt-3">
+                            <button type="button" class="btn-workshop btn-primary-ws">Guardar Avance</button>
+                            <button type="button" class="btn-workshop btn-success-ws ms-2" onclick="alert('Trabajo finalizado. Notificación enviada al cliente.')">
+                                Finalizar Trabajo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

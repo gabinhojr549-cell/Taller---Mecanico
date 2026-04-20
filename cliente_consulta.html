@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta de Estado | Gestión Taller</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .search-hero {
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            border-bottom: 5px solid var(--status-process);
+        }
+        .status-tracker {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+        .status-step {
+            text-align: center;
+            z-index: 1;
+            width: 25%;
+        }
+        .step-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: 3px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+        }
+        .step-icon.active {
+            border-color: var(--status-process);
+            color: var(--status-process);
+            background: #e0e7ff;
+        }
+        .step-icon.completed {
+            background: var(--status-done);
+            border-color: var(--status-done);
+            color: white;
+        }
+        /* Ocultar resultado inicialmente hasta que se busque */
+        #resultadoBusqueda {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-hero">
+        <div class="container">
+            <h1 class="h3 mb-3">Seguimiento de Vehículo</h1>
+            <p class="mb-4 opacity-75">Ingrese su placa para conocer el estado actual de su servicio.</p>
+            <div class="row justify-content-center">
+                <div class="col-md-5">
+                    <div class="input-group">
+                        <input type="text" id="inputPlaca" class="form-control plate-code py-3 text-center" placeholder="1234ABC" style="font-size: 1.2rem;">
+                        <button id="btnConsultar" class="btn btn-primary" type="button" style="background-color: var(--status-process);">Consultar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5" id="resultadoBusqueda">
+        <div class="card border-0 shadow-sm mx-auto" style="max-width: 800px;">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between align-items-center mb-5">
+                    <div>
+                        <h2 id="displayModelo" class="h5 mb-1">Cargando...</h2>
+                        <span id="displayOrden" class="text-muted small">Orden de Servicio: #000</span>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge py-2 px-3" style="background-color: var(--status-process);">Vehículo en Taller</span>
+                    </div>
+                </div>
+
+                <div class="status-tracker">
+                    <div class="status-step">
+                        <div class="step-icon completed">✓</div>
+                        <div class="small fw-bold">Recibido</div>
+                    </div>
+                    <div class="status-step">
+                        <div class="step-icon active">2</div>
+                        <div class="small fw-bold">Diagnóstico</div>
+                    </div>
+                    <div class="status-step">
+                        <div class="step-icon">3</div>
+                        <div class="small fw-bold">Trabajando</div>
+                    </div>
+                    <div class="status-step">
+                        <div class="step-icon">4</div>
+                        <div class="small fw-bold">Listo</div>
+                    </div>
+                </div>
+
+                <div class="row g-4 mt-2">
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded h-100">
+                            <h6 class="fw-bold border-bottom pb-2">Servicios Solicitados</h6>
+                            <ul id="displayServicios" class="list-unstyled small mb-0">
+                                </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 bg-light rounded h-100 text-end">
+                            <h6 class="fw-bold border-bottom pb-2 text-start">Resumen de Costos</h6>
+                            <p class="small text-muted mb-1">Mano de obra y repuestos:</p>
+                            <h4 id="displayCosto" class="mb-0" style="color: var(--primary-dark);">Bs. 0.00</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <a href="index.html" class="text-muted small">← Volver al inicio</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<script>
+    document.getElementById('btnConsultar').addEventListener('click', function() {
+        const placa = document.getElementById('inputPlaca').value.toUpperCase().trim();
+        const dataRaw = localStorage.getItem(placa);
+
+        if (dataRaw) {
+            const data = JSON.parse(dataRaw);
+            
+            // Hacer visible la tarjeta de resultados
+            document.getElementById('resultadoBusqueda').style.display = 'block';
+
+            // Llenar los datos
+            document.getElementById('displayModelo').innerText = data.modelo;
+            document.getElementById('displayOrden').innerText = "Orden de Servicio: #2026-" + Math.floor(Math.random() * 500);
+            document.getElementById('displayServicios').innerHTML = `<li>● ${data.servicio}</li><li>● Revisión General</li>`;
+
+            // Lógica de costos (Precios de referencia)
+            const precios = {
+                "Mantenimiento de Frenos": "Bs. 430.00",
+                "Cambio de Aceite": "Bs. 250.00",
+                "Suspensión": "Bs. 600.00",
+                "Sistema Eléctrico": "Bs. 350.00",
+                "Revisión General": "Bs. 100.00"
+            };
+            document.getElementById('displayCosto').innerText = precios[data.servicio] || "Bs. 150.00";
+
+            // Scroll suave hacia abajo para ver el resultado
+            window.scrollTo({ top: 500, behavior: 'smooth' });
+
+        } else {
+            alert("❌ No se encontró ningún vehículo con la placa: " + placa);
+            document.getElementById('resultadoBusqueda').style.display = 'none';
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

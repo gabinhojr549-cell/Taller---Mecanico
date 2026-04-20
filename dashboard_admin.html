@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Administrativo | Taller</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .kpi-card {
+            border: none;
+            border-left: 4px solid var(--primary-dark);
+            transition: transform 0.2s;
+        }
+        .kpi-card:hover { transform: translateY(-3px); }
+        .progress { height: 8px; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="d-flex">
+    <div class="bg-dark text-white p-3" style="width: 240px; min-height: 100vh;">
+        <h4 class="mb-4 text-center">Taller Mecánico</h4>
+        <nav class="nav flex-column">
+            <a class="nav-link text-white fw-bold border-start border-3" href="dashboard_admin.html">Dashboard</a>
+            <a class="nav-link text-white-50" href="recepcion.html">Nueva Recepción</a>
+            <a class="nav-link text-white-50" href="gestion_usuarios.html">Mecánicos / Usuarios</a>
+            <a class="nav-link text-white-50" href="caja.html">Caja</a>
+            <a class="nav-link text-white-50" href="historial_recibos.html">Historial Recibos</a>
+            <hr>
+            <a class="nav-link text-danger" href="index.html">Cerrar Sesión</a>
+        </nav>
+    </div>
+
+    <div class="flex-grow-1 p-4">
+        <header class="mb-4 d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="h4 mb-0">Panel de Control</h1>
+                <p class="text-muted small">Estado general del taller al 13 de Abril, 2026.</p>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-sm btn-outline-secondary">Exportar PDF</button>
+                <button class="btn btn-sm btn-outline-secondary">Últimos 30 días</button>
+            </div>
+        </header>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3">
+                <div class="card kpi-card shadow-sm p-3">
+                    <span class="text-muted small fw-bold">VENTAS DEL DÍA</span>
+                    <h3 class="mb-0">Bs. 2,450</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card kpi-card shadow-sm p-3" style="border-left-color: var(--status-process);">
+                    <span class="text-muted small fw-bold">AUTOS EN TALLER</span>
+                    <h3 class="mb-0">12</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card kpi-card shadow-sm p-3" style="border-left-color: var(--status-done);">
+                    <span class="text-muted small fw-bold">ENTREGADOS HOY</span>
+                    <h3 class="mb-0">8</h3>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card kpi-card shadow-sm p-3" style="border-left-color: var(--status-pending);">
+                    <span class="text-muted small fw-bold">CITAS PENDIENTES</span>
+                    <h3 class="mb-0">4</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white fw-bold py-3">Rendimiento por Mecánico</div>
+                    <div class="card-body p-0">
+                        <table class="table table-hover align-middle mb-0" style="font-size: 0.85rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3">Técnico</th>
+                                    <th>Servicios</th>
+                                    <th>Efectividad</th>
+                                    <th class="text-end pe-3">Total Generado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-3">Carlos Rodríguez</td>
+                                    <td>14</td>
+                                    <td style="width: 200px;">
+                                        <div class="progress"><div class="progress-bar bg-success" style="width: 85%"></div></div>
+                                    </td>
+                                    <td class="text-end pe-3 fw-bold">Bs. 3,200</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-3">Marco Antonio Solíz</td>
+                                    <td>10</td>
+                                    <td>
+                                        <div class="progress"><div class="progress-bar bg-primary" style="width: 65%"></div></div>
+                                    </td>
+                                    <td class="text-end pe-3 fw-bold">Bs. 2,150</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-white fw-bold py-3">Servicios Frecuentes</div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between small">
+                                Mantenimiento de Frenos <span class="badge bg-light text-dark">24</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between small">
+                                Cambio de Aceite <span class="badge bg-light text-dark">18</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between small">
+                                Sistema Eléctrico <span class="badge bg-light text-dark">12</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
